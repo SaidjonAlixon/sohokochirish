@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { ArrowRight, ArrowDown, Hexagon, Cpu } from 'lucide-react';
+import { ArrowRight, ArrowDown, Hexagon } from 'lucide-react';
 import { useApp } from '@/lib/AppContext';
+import FeaturedSlider from './FeaturedSlider';
 
 export default function Hero() {
   const { t, setQuoteCtx } = useApp();
@@ -86,57 +87,10 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right floating card */}
+        {/* Right featured slider */}
         <div className="lg:col-span-5 hidden lg:flex justify-end">
-          <div className="glass-card p-6 w-[340px] float relative" data-testid="hero-featured-card">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] tracking-[0.2em] uppercase" style={{ color: 'var(--muted)' }}>
-                {t.hero.featured}
-              </span>
-              <span
-                className="font-mono text-[10px] px-2 py-1 rounded"
-                style={{ background: 'var(--electric)', color: '#061A2E' }}
-              >
-                01 / 12
-              </span>
-            </div>
-            <div className="mt-4 flex items-center gap-3">
-              <div className="w-12 h-12 rounded-lg flex items-center justify-center"
-                   style={{ background: 'rgba(0,168,232,0.15)', border: '1px solid var(--border)' }}>
-                <Cpu size={22} style={{ color: 'var(--electric)' }} />
-              </div>
-              <div>
-                <div className="font-heading font-bold text-base text-white">Ultrasonic Flow Meter</div>
-                <div className="font-mono text-xs" style={{ color: 'var(--electric)' }}>XT-500-DN50</div>
-              </div>
-            </div>
-            <div className="mt-5 grid grid-cols-2 gap-3 text-xs font-mono" style={{ color: 'var(--muted)' }}>
-              <div className="p-2 rounded" style={{ background: 'rgba(255,255,255,0.03)' }}>
-                <div className="text-[10px] uppercase tracking-widest opacity-70">Range</div>
-                <div className="text-sm" style={{ color: 'var(--text)' }}>DN50–DN2000</div>
-              </div>
-              <div className="p-2 rounded" style={{ background: 'rgba(255,255,255,0.03)' }}>
-                <div className="text-[10px] uppercase tracking-widest opacity-70">Accuracy</div>
-                <div className="text-sm" style={{ color: 'var(--text)' }}>±0.5%</div>
-              </div>
-              <div className="p-2 rounded" style={{ background: 'rgba(255,255,255,0.03)' }}>
-                <div className="text-[10px] uppercase tracking-widest opacity-70">Output</div>
-                <div className="text-sm" style={{ color: 'var(--text)' }}>4–20 mA</div>
-              </div>
-              <div className="p-2 rounded" style={{ background: 'rgba(255,255,255,0.03)' }}>
-                <div className="text-[10px] uppercase tracking-widest opacity-70">IP</div>
-                <div className="text-sm" style={{ color: 'var(--text)' }}>IP67</div>
-              </div>
-            </div>
-            <div className="mt-5 flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: 'var(--teal)' }}>
-                ● In Stock
-              </span>
-              <button onClick={goProducts} className="font-heading text-xs uppercase tracking-widest flex items-center gap-1"
-                      style={{ color: 'var(--electric)' }}>
-                See All <ArrowRight size={12} />
-              </button>
-            </div>
+          <div className="float">
+            <FeaturedSlider />
           </div>
         </div>
       </div>
