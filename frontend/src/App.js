@@ -1,54 +1,81 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { useEffect } from 'react';
+import { AppProvider, useApp } from '@/lib/AppContext';
+import LoadingScreen from '@/components/LoadingScreen';
+import CustomCursor from '@/components/CustomCursor';
+import Navbar from '@/components/Navbar';
+import Hero from '@/components/Hero';
+import StatsStrip from '@/components/StatsStrip';
+import About from '@/components/About';
+import Products from '@/components/Products';
+import Contact from '@/components/Contact';
+import Footer from '@/components/Footer';
+import QuoteModal from '@/components/QuoteModal';
+import ProductModal from '@/components/ProductModal';
+import SearchOverlay from '@/components/SearchOverlay';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
+function ActiveSectionTracker() {
+  const { setActiveSection } = useApp();
   useEffect(() => {
-    helloWorldApi();
+    const ids = ['home', 'about', 'products', 'contact'];
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) setActiveSection(e.target.id);
+        });
+      },
+      { threshold: 0.3, rootMargin: '-100px 0px -40% 0px' }
+    );
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+    return () => obs.disconnect();
+  }, [setActiveSection]);
+  return null;
+}
+
+function Reveal() {
+  // Generic reveal-on-scroll for elements with .reveal class
+  useEffect(() => {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    return () => obs.disconnect();
   }, []);
+  return null;
+}
 
+function Site() {
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <>
+      <LoadingScreen />
+      <CustomCursor />
+      <div className="noise-overlay" />
+      <Navbar />
+      <main>
+        <Hero />
+        <StatsStrip />
+        <About />
+        <Products />
+        <Contact />
+      </main>
+      <Footer />
+      <QuoteModal />
+      <ProductModal />
+      <SearchOverlay />
+      <ActiveSectionTracker />
+      <Reveal />
+    </>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <AppProvider>
+      <Site />
+    </AppProvider>
+  );
+}
