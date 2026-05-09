@@ -1,0 +1,151 @@
+{
+  "project_name": "SOOHOW CENTRAL ASIA",
+  "theme": {
+    "default": "dark",
+    "toggle_available": true,
+    "aesthetic": "Industrial Precision"
+  },
+  "colors": {
+    "dark_mode": {
+      "background": "#061A2E",
+      "surface": "#0D1117",
+      "card": "#0F1923",
+      "primary_navy": "#0A2342",
+      "electric_blue": "#00A8E8",
+      "chemical_teal": "#00D4AA",
+      "industrial_amber": "#F5A623",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#8B9BB4",
+      "border": "#1E3A5F"
+    },
+    "light_mode": {
+      "background": "#F0F4F8",
+      "surface": "#E2E8F0",
+      "card": "#FFFFFF",
+      "primary_navy": "#0A2342",
+      "electric_blue": "#00A8E8",
+      "chemical_teal": "#00D4AA",
+      "industrial_amber": "#F5A623",
+      "text_primary": "#0A2342",
+      "text_secondary": "#475569",
+      "border": "#CBD5E1"
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "'Bebas Neue', sans-serif",
+      "usage": "Hero headlines, section numbers (ghost text)",
+      "weights": ["400"]
+    },
+    "heading": {
+      "family": "'Plus Jakarta Sans', sans-serif",
+      "usage": "Section titles, card headers",
+      "weights": ["700", "800"]
+    },
+    "body": {
+      "family": "'Inter', sans-serif",
+      "usage": "Paragraphs, general text",
+      "weights": ["300", "400", "500"]
+    },
+    "mono": {
+      "family": "'JetBrains Mono', monospace",
+      "usage": "Model numbers, technical specs, code-like UI",
+      "weights": ["400", "500"]
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Asymmetric grids, large whitespace, structural precision. 1px solid dividers.",
+    "grid": "Bento-style asymmetric containers, grid-cols-1 md:grid-cols-12",
+    "dividers": "Thin Electric Blue (#00A8E8) lines for separation",
+    "noise_overlay": "Subtle grain texture fixed overlay on entire site (opacity 3-5%)",
+    "section_numbers": "Ghost text (large Bebas Neue, low opacity #1E3A5F or #8B9BB4) behind section titles"
+  },
+  "motion_and_interactions": {
+    "cursor": "Custom 2-part cursor (dot + ring) using framer-motion or GSAP",
+    "loading_screen": "Split reveal animation on initial load. Dark overlay splitting vertically or horizontally.",
+    "scroll_animations": "GSAP ScrollTrigger for all section reveals, text splits, card reveals, count-up stats, timeline draw, parallax.",
+    "three_js_hero": "Molecular network (150-200 nodes), electric blue spheres, thin connections, mouse parallax, click ripple.",
+    "product_cards": "Vanilla-tilt 3D (8deg max tilt, glare effect). Hover states reveal 'Get Price/Request' CTAs.",
+    "navbar": "Transparent initially, blur backdrop on scroll. Includes a top edge scroll progress bar (Electric Blue)."
+  },
+  "components": {
+    "hero": {
+      "layout": "Asymmetric split. Left: Typography + Stats Strip (CountUp). Right: Three.js molecular network + optional glassmorphism floating card.",
+      "stats_strip": "Horizontal or grid block, monospace numbers, GSAP count-up."
+    },
+    "about": {
+      "sections": ["Company Story", "Animated Timeline (GSAP drawSVG/scroll)", "Certifications row", "Partner logos (infinite marquee/carousel)"],
+      "visuals": "Floating 3D orbs (React Three Fiber or provided image)"
+    },
+    "products": {
+      "layout": "Category filter pills. Grid (3 columns desktop, asymmetric spanning optional).",
+      "card_style": "Dark Card (#0F1923), Vanilla-tilt, Border Subtle (#1E3A5F).",
+      "modal": "Product Detail Modal (Shadcn Dialog). Image gallery, specs table (JetBrains Mono), related products."
+    },
+    "quote_modal": {
+      "type": "Shadcn Dialog",
+      "integration": "Form -> Telegram + MongoDB (mocked if backend not present)"
+    },
+    "contact": {
+      "elements": ["Info cards", "Form", "Embedded map", "Social links"]
+    },
+    "faq": {
+      "type": "Shadcn Accordion",
+      "style": "Industrial, monospace toggles, high contrast."
+    },
+    "search": {
+      "type": "Fullscreen overlay, triggered from navbar."
+    }
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero",
+        "url": "https://static.prod-images.emergentagent.com/jobs/0394d7fc-3c11-48b8-8e6b-47db7b6809b1/images/bab2f2fd9e4fa1de9fd1db5916948a6167d6202263d37cb111e9954ab8959d79.png",
+        "description": "Industrial abstract background for sections or fallback"
+      },
+      {
+        "category": "hero_instrument",
+        "url": "https://static.prod-images.emergentagent.com/jobs/0394d7fc-3c11-48b8-8e6b-47db7b6809b1/images/73abc0a80cd28d3f4c2ce12077a100a153f36e7062e609b49098acf2821c5cb8.png",
+        "description": "Macro photography of advanced scientific instrument"
+      },
+      {
+        "category": "about_orb",
+        "url": "https://static.prod-images.emergentagent.com/jobs/0394d7fc-3c11-48b8-8e6b-47db7b6809b1/images/e87c76d2b5de41d87407a0b5a931d8032ed4bf9bff5bca2d040ab79dc650c4fc.png",
+        "description": "3D floating molecule"
+      },
+      {
+        "category": "product_placeholder_1",
+        "url": "https://images.unsplash.com/photo-1748278739348-d9886621530f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxpbmR1c3RyaWFsJTIwbGFib3JhdG9yeXxlbnwwfHx8fDE3NzgzMjQxOTR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Centrifuge machine"
+      },
+      {
+        "category": "product_placeholder_2",
+        "url": "https://images.unsplash.com/photo-1585366958113-e28e8e580d3a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwyfHxpbmR1c3RyaWFsJTIwbGFib3JhdG9yeXxlbnwwfHx8fDE3NzgzMjQxOTR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Silver speaker (instrument proxy)"
+      },
+      {
+        "category": "background_oil",
+        "url": "https://images.pexels.com/photos/10407692/pexels-photo-10407692.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Oil refinery sunset"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the exact color hex codes provided for both dark and light modes. Ensure CSS variables are structured correctly.",
+    "Implement a single-page layout with smooth scrolling. Install and use @studio-freight/lenis for high-end scroll physics.",
+    "Use raw HTML/Tailwind for layout wrappers (for asymmetry), but use Shadcn UI components for complex interactions (Dialog, Accordion).",
+    "Integrate GSAP for scroll animations: `.from()` and `.to()` reveals, text splits, timeline drawing.",
+    "Implement the Three.js molecular network using react-three-fiber (or plain three.js). Requirements: 150-200 nodes, Electric Blue connections, mouse parallax, click ripple.",
+    "Install and integrate vanilla-tilt (or react-tilt) for the product cards with an 8deg tilt and glare effect.",
+    "Ensure 'SOOHOW CENTRAL ASIA' is correctly written everywhere: navbar, footer, metadata, loading screen.",
+    "Include `data-testid` on all interactive elements to pass testing rules.",
+    "Provide an English/Russian language toggle in the Navbar.",
+    "Use framer-motion or plain JS/GSAP for the custom 2-part cursor (dot + ring).",
+    "Implement a persistent subtle noise texture overlay (e.g., using an SVG filter, or CSS background image) across the site to give the 'Industrial Precision' feel.",
+    "All headings MUST be 'Plus Jakarta Sans', hero display MUST be 'Bebas Neue', code/specs MUST be 'JetBrains Mono', body MUST be 'Inter'. Use Google Fonts.",
+    "For the About Section timeline, build it such that a central line draws down the page as the user scrolls, triggering date nodes.",
+    "Include a marquee/carousel (e.g., react-fast-marquee) for partner logos.",
+    "Products section MUST feature category filter pills to sort the grid. Product detail opens in a Modal."
+  ]
+}
