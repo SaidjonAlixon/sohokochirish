@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowRight, ArrowDown, Hexagon, Cpu } from 'lucide-react';
 import { useApp } from '@/lib/AppContext';
-import MolecularNetwork from './MolecularNetwork';
 
 export default function Hero() {
   const { t, setQuoteCtx } = useApp();
@@ -26,10 +25,11 @@ export default function Hero() {
       className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden"
       data-testid="hero-section"
     >
-      {/* Background canvas */}
-      <div className="absolute inset-0 z-0">
-        <MolecularNetwork />
+      {/* Hero-specific intensity overlays */}
+      <div className="hero-light-beams" aria-hidden="true">
+        <span /><span /><span />
       </div>
+      <div className="hero-headline-glow" aria-hidden="true" />
 
       {/* Hex grid pattern */}
       <div className="hex-bg" />

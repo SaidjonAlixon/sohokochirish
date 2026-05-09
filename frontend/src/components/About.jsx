@@ -39,10 +39,6 @@ export default function About() {
 
   return (
     <section id="about" className="section relative overflow-hidden" data-testid="about-section">
-      <div className="orb orb-1" />
-      <div className="orb orb-2" />
-      <div className="orb orb-3" />
-
       <div className="container-x relative">
         {/* Header */}
         <div className="relative mb-16">

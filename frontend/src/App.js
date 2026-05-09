@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { AppProvider, useApp } from '@/lib/AppContext';
 import LoadingScreen from '@/components/LoadingScreen';
 import CustomCursor from '@/components/CustomCursor';
+import CursorAura from '@/components/CursorAura';
+import GlobalBackground from '@/components/GlobalBackground';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import StatsStrip from '@/components/StatsStrip';
@@ -52,8 +54,11 @@ function Site() {
   return (
     <>
       <LoadingScreen />
-      <CustomCursor />
+      <GlobalBackground />
+      <div className="bg-vignette" />
       <div className="noise-overlay" />
+      <CursorAura />
+      <CustomCursor />
       <Navbar />
       <main>
         <Hero />

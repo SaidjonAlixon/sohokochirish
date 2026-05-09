@@ -21,7 +21,7 @@ export default function StatsStrip() {
     <section
       ref={ref}
       className="relative py-14 sm:py-20"
-      style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}
+      style={{ background: 'rgba(13, 17, 23, 0.55)', backdropFilter: 'blur(8px)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}
       data-testid="stats-strip"
     >
       <div className="container-x grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-4">

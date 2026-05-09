@@ -93,6 +93,78 @@ html, body {
 
 body {
   transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+}
+
+/* Global Three.js background */
+.global-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Vignette + radial gradient on top of bg for depth */
+.bg-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(0,168,232,0.08) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 100%, rgba(0,212,170,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
+}
+
+[data-theme="light"] .bg-vignette {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(0,168,232,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(0,212,170,0.07) 0%, transparent 50%);
+}
+
+/* Cursor aura (glow following cursor) */
+.cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 360px;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(0,168,232,0.16) 0%,
+    rgba(0,212,170,0.08) 30%,
+    rgba(0,168,232,0) 70%);
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  filter: blur(8px);
+}
+
+[data-theme="light"] .cursor-aura {
+  background: radial-gradient(circle,
+    rgba(0,168,232,0.22) 0%,
+    rgba(0,212,170,0.12) 30%,
+    rgba(0,168,232,0) 70%);
+  mix-blend-mode: multiply;
+}
+
+/* Cursor trail canvas */
+.cursor-trail-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+/* Ensure all content stacks above background */
+header, main, footer {
+  position: relative;
+  z-index: 3;
 }
 
 /* Hide native cursor on desktop where custom cursor is used */
@@ -126,6 +198,55 @@ body {
   opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
+}
+
+/* Hero-specific light beams */
+.hero-light-beams {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.hero-light-beams span {
+  position: absolute;
+  width: 2px;
+  height: 140%;
+  top: -20%;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(0,168,232,0.45) 30%,
+    rgba(0,212,170,0.45) 70%,
+    transparent 100%);
+  filter: blur(2px);
+  transform-origin: top;
+  animation: beam-sweep 12s ease-in-out infinite;
+}
+.hero-light-beams span:nth-child(1) { left: 12%; transform: rotate(8deg); animation-delay: 0s; opacity: 0.55; }
+.hero-light-beams span:nth-child(2) { left: 48%; transform: rotate(-6deg); animation-delay: -4s; opacity: 0.4; }
+.hero-light-beams span:nth-child(3) { left: 78%; transform: rotate(10deg); animation-delay: -8s; opacity: 0.5; }
+
+@keyframes beam-sweep {
+  0%, 100% { opacity: 0.15; transform: translateY(-12%) rotate(8deg); }
+  50% { opacity: 0.6; transform: translateY(8%) rotate(8deg); }
+}
+
+/* Hero headline ambient glow */
+.hero-headline-glow {
+  position: absolute;
+  top: 35%;
+  left: 8%;
+  width: 600px;
+  height: 600px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(0,168,232,0.16) 0%, rgba(0,168,232,0) 60%);
+  filter: blur(40px);
+  z-index: 0;
+  animation: pulse-glow-soft 6s ease-in-out infinite;
+}
+@keyframes pulse-glow-soft {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 /* ----------- Hero ghost number ----------- */
@@ -345,6 +466,7 @@ body {
   position: relative;
   padding: clamp(60px, 8vw, 140px) 0;
   z-index: 2;
+  background: transparent;
 }
 
 .container-x {
@@ -352,6 +474,7 @@ body {
   margin: 0 auto;
   padding: 0 clamp(20px, 4vw, 48px);
   position: relative;
+  z-index: 2;
 }
 
 .section-divider {
@@ -361,7 +484,8 @@ body {
 
 /* ----------- Product card ----------- */
 .product-card {
-  background: var(--card);
+  background: rgba(15, 25, 35, 0.72);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;

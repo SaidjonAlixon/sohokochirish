@@ -11,7 +11,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative pt-16 pb-8" style={{ background: 'var(--bg)', borderTop: '1px solid var(--border)' }} data-testid="site-footer">
+    <footer className="relative pt-16 pb-8" style={{ background: 'rgba(6, 26, 46, 0.85)', backdropFilter: 'blur(10px)', borderTop: '1px solid var(--border)' }} data-testid="site-footer">
       <div className="container-x grid grid-cols-2 md:grid-cols-4 gap-10">
         {/* Brand */}
         <div className="col-span-2 md:col-span-1">
